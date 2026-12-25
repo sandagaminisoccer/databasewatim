@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kontak Tim Sandaga</title><link rel="manifest" href="manifest.json"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><meta name="theme-color" content="#1d6b70">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fbf2e0;color:#0f292a;padding-bottom:100px}
+main,.wrap{max-width:520px;margin:auto}main{padding:12px;display:grid;gap:10px}
+header{background:linear-gradient(135deg,#2a8a8c,#125256);color:#fff;border-radius:0 0 28px 28px;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+header .wrap{display:flex;gap:14px;align-items:center}header img{width:52px}h1{font-size:18px;font-weight:900}header p{font-size:12px;opacity:.75;font-weight:700}
+.box{background:#fffdf8;border-radius:18px;padding:10px;box-shadow:0 8px 22px #0f292a14;display:grid;gap:8px}
+input,select,button{font:inherit;font-size:13px;border-radius:13px;border:1px solid #e3ece9;height:42px;padding:0 12px;background:#fff;color:#0f292a;min-width:0}
+button{font-weight:800;color:#187175;cursor:pointer}.pri{background:linear-gradient(135deg,#2a8a8c,#14565a);color:#fff;border:0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.card{display:flex;align-items:center;gap:10px}.card div{flex:1;min-width:0}.card b{display:block;font-size:14px;font-weight:900;overflow-wrap:anywhere}.card small{color:#64898b;font-weight:700}
+.card button{height:36px;font-size:11px}#info{font-size:12px;font-weight:800;color:#64898b;text-align:center}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:496px;margin:auto;display:flex;gap:8px;padding:8px;background:#fffaf0;border-radius:24px;box-shadow:0 10px 30px #0f292a30}
+nav button{flex:1;border:0;background:none;height:48px;color:#64898b}nav button.on{background:linear-gradient(135deg,#2a8a8c,#14565a);color:#fff}
+
+
+.pwa-install-inline-btn{display:none;margin-left:auto;width:40px;height:40px;padding:0;border-radius:50%;align-items:center;justify-content:center;background:#ffffff2e;border:0}
+#pwa-install-modal,#pwa-ios-modal{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:20px;background:#04141599}
+#pwa-install-modal.show,#pwa-ios-modal.show{display:flex}
+.pwa-modal-card{width:100%;max-width:340px;max-height:100%;overflow:auto;background:#fffdf8;border-radius:26px;padding:22px;text-align:center;box-shadow:0 20px 50px #0006}
+.pwa-modal-icon img{width:84px}.pwa-modal-title{font-size:17px;font-weight:900;margin:8px 0}
+.pwa-modal-text{font-size:13px;line-height:1.5;color:#476769}
+.pwa-modal-actions{display:flex;gap:8px;margin-top:16px}.pwa-modal-btn{flex:1}
+.pwa-modal-btn-yes{background:linear-gradient(135deg,#2a8a8c,#14565a);color:#fff;border:0}
+.pwa-modal-steps{list-style:none;padding:0;margin-top:12px;text-align:left;font-size:12px;line-height:1.5;display:grid;gap:8px}
+.pwa-modal-steps li{display:flex;gap:8px}.pwa-step-num{flex:0 0 22px;height:22px;border-radius:50%;background:#1d6b70;color:#fff;text-align:center;line-height:22px;font-weight:800}
+
+main,.box,#list{grid-template-columns:minmax(0,1fr)}input[type=month]{width:100%}
+header{border-radius:0 0 30px 30px;padding:calc(24px + env(safe-area-inset-top)) 22px 24px;box-shadow:0 8px 20px #0f292a26}
+header .wrap{gap:16px}header img{width:46px;height:54px;object-fit:contain}.judul{flex:1;min-width:0}h1{font-size:17px}header p{font-size:13px}
+.pwa-install-inline-btn{order:1;margin-left:0}
+#stat{order:2;flex:0 0 26px;height:26px;border-radius:50%;background:#ffffff55;display:grid;place-items:center;font-size:14px;font-weight:900}
+#stat.ok{background:#22c55e;box-shadow:0 0 0 5px #22c55e33}#stat.ok::after{content:"✓"}
+#stat.gagal{background:#dc2626}#stat.gagal::after{content:"!"}
+html,body{height:100%}body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:0}
+header,nav{flex:none;width:100%}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:10px;padding:14px 12px 0}
+#info{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+#info .stat{background:#fffdf8;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px #0f292a14;border-left:5px solid #1d6b70}
+#info .stat+.stat{border-left-color:#22c55e}
+#info b{display:block;font-size:26px;line-height:1.1;font-weight:900;color:#0f292a;font-variant-numeric:tabular-nums}
+#info .pesan{grid-column:1/-1;text-align:center}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content;padding:2px 2px 12px}
+nav{position:static;flex:none;width:auto;margin:10px 12px calc(12px + env(safe-area-inset-bottom));max-width:496px;align-self:stretch}
+@media(min-width:520px){nav{align-self:center;width:496px}}
+.putar{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid #1d6b7026;border-top-color:#1d6b70;border-right-color:#22c55e;animation:putar .8s linear infinite;vertical-align:-3px;margin-right:8px}
+.putar.besar{width:68px;height:68px;border-width:7px;margin:0 0 10px}
+.tunggu{display:grid;justify-items:center;gap:4px;padding:18vh 0;font-size:14px}.tunggu small{color:#64898b;font-weight:700}
+#stat.muat{background:none;border:3px solid #ffffff40;border-top-color:#fff;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+#list{margin:0 -12px;padding:2px 12px 12px}
+#list .box{box-shadow:none;border:1px solid #efe6d3}
+</style></head><body>
+<header><div class="wrap"><img src="logo.png" alt="Logo Sandaga"><div class="judul"><h1>Kontak tim Sandaga</h1><p id="sub">Sandaga minisoccer</p></div><span id="stat" role="status" aria-label="Memuat data"></span></div></header>
+<main>
+<div id="info"></div><div id="list" style="display:grid;gap:8px"></div>
+</main>
+<nav><button data-m="1">Minisoccer 1</button><button data-m="2">Minisoccer 2</button></nav>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import{getDatabase,ref,get,query,limitToLast}from"https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+const CFG={1:{apiKey:"AIzaSyB_Fk-mCS90h0mACN9IVJ2L9PiNbOlS2Q8",authDomain:"miniso1.firebaseapp.com",databaseURL:"https://miniso1-default-rtdb.firebaseio.com",projectId:"miniso1",storageBucket:"miniso1.firebasestorage.app",messagingSenderId:"102176965901",appId:"1:102176965901:web:0f72097a34f5872fd79c44",measurementId:"G-7126DPKSRJ"},2:{apiKey:"AIzaSyDO6gVCRzTClDEwAS2FAWZVf-pB5CG2Pbc",authDomain:"foto-mahasiswa.firebaseapp.com",databaseURL:"https://foto-mahasiswa-default-rtdb.firebaseio.com",projectId:"foto-mahasiswa",storageBucket:"foto-mahasiswa.firebasestorage.app",messagingSenderId:"829974127023",appId:"1:829974127023:web:95f3f0dfe36e2644f40f5a",measurementId:"G-ZYMW08YG9Y"}};
+const db={};for(const k in CFG)db[k]=getDatabase(initializeApp(CFG[k],"ms"+k));
+const cache={},$=id=>document.getElementById(id);let aktif="1",tampil=[];
+const bersih=n=>String(n||"").replace(/\s*\(Booking\)$/i,"").replace(/\s+/g," ").trim();
+const kunci=n=>bersih(n).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+const waDari=o=>String(o.wa||o.noHp||o.whatsapp||"").trim();
+const intl=w=>{let d=w.replace(/\D/g,"");if(d[0]==="0")d="62"+d.slice(1);else if(d[0]==="8")d="62"+d;return d};
+function semuaObj(o,out=[]){if(o&&typeof o==="object"){if(typeof o.nama==="string")out.push(o);else Object.values(o).forEach(v=>semuaObj(v,out))}return out}
+function olah(d,bln){
+  const wa=new Map,tim=new Map;
+  const simpan=(n,w)=>{const k=kunci(n);if(k&&w&&!wa.has(k))wa.set(k,w)};
+  const main=(n,w)=>{const k=kunci(n);if(!k||["off","lainnya/umum","__manual__"].includes(k))return;if(!tim.has(k))tim.set(k,bersih(n));simpan(n,w)};
+  const booking=Object.values(d.booking).filter(Boolean).sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl)));
+  const member=semuaObj(d.member),spar=Object.values(d.sparring).filter(Boolean);
+  Object.values(d.teamProfiles).forEach(p=>p&&simpan(p.nama||p.normalizedNama,waDari(p)));
+  booking.forEach(b=>simpan(b.nama,waDari(b)));
+  [...member,...semuaObj(d.memberTanpaJadwal)].forEach(x=>simpan(x.nama,waDari(x)));
+  spar.forEach(x=>{simpan(x.timA,waDari(x));simpan(x.timB,String(x.waB||x.waTimB||x.noHpB||"").trim())});
+  booking.forEach(b=>{if(b.batal!==true&&(!bln||String(b.tgl).startsWith(bln)))main(b.nama)});
+  member.forEach(x=>{if(x.type==="off")return;const mulai=String(x.mulai||"").slice(0,7),stop=String(x.berhenti||"").slice(0,7);
+    if(!bln||((!mulai||mulai<=bln)&&(!stop||stop>=bln))){main(x.nama);[].concat(x.timTambahan||[]).forEach(t=>main(typeof t==="string"?t:t&&t.nama,waDari(x)))}});
+  spar.forEach(x=>{if((x.status&&x.status!=="matched")||(bln&&!String(x.tanggal).startsWith(bln)))return;main(x.timA);main(x.timB)});
+  return[...tim].map(([k,nama])=>({nama,wa:wa.get(k)||""})).sort((a,b)=>a.nama.localeCompare(b.nama,"id"));
+}
+function el(t,teks,props){const e=document.createElement(t);if(teks!=null)e.textContent=teks;return Object.assign(e,props)}
+async function salin(t,btn){const a=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin"}catch{btn.textContent="Gagal salin"}setTimeout(()=>btn.textContent=a,1200)}
+const NODES=["teamProfiles","booking","member","memberTanpaJadwal","sparring"],status={};
+const baca=m=>{try{return JSON.parse(localStorage.getItem("kontak-list-"+m))||[]}catch{return[]}};
+const pesan=t=>el("span",t,{className:"pesan"});
+function gambar(){
+  const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
+  let data=cache[m]?olah(cache[m],""):[];
+  if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama),t]));data.forEach(t=>{const k=kunci(t.nama);g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
+  tampil=data;
+  $("sub").textContent="Sandaga Minisoccer "+m;
+  document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.m===m?"on":"");
+  $("stat").className=muat?"muat":s.gagal?"gagal":"ok";$("stat").ariaLabel=muat?"Memuat data":s.gagal?"Gagal memuat":"Data termuat";
+  const info=[];
+  if(data.length)[[data.length,"Total tim"],[data.filter(t=>t.wa).length,"Punya nomor WA"]].forEach(([n,l])=>{const c=el("div",null,{className:"stat"});c.append(el("b",n),l);info.push(c)});
+  if(muat&&data.length){const p=pesan("Memuat data terbaru… "+s.n+" dari "+NODES.length);p.prepend(el("i",null,{className:"putar"}));info.push(p)}
+  if(s.gagal)info.push(pesan("Sebagian data gagal dimuat. Cek internet, lalu ketuk Minisoccer "+m+" lagi."));
+  if(!muat&&!s.gagal&&!data.length)info.push(pesan("Belum ada data tim."));
+  $("info").replaceChildren(...info);
+  const posisi=$("list").scrollTop;$("list").replaceChildren();
+  if(muat&&!data.length){const w=el("div",null,{className:"tunggu"});w.append(el("i",null,{className:"putar besar"}),el("b","Memuat data tim"),el("small","Minisoccer "+m));$("list").append(w)}
+  data.forEach(t=>{
+    const c=el("div",null,{className:"box"}),r=el("div",null,{className:"card"}),i=el("div");
+    i.append(el("b",t.nama),el("small",t.wa||"Belum ada nomor"));r.append(i);
+    if(t.wa){const b=el("button","Salin");b.onclick=()=>salin(t.wa,b);r.append(b)}
+    c.append(r);$("list").append(c)});
+  $("list").scrollTop=posisi;
+}
+function muatData(m){
+  const s=status[m]={n:0},d=cache[m]||(cache[m]=Object.fromEntries(NODES.map(n=>[n,{}])));
+  const segar=()=>{if(aktif===m)gambar()};
+  let penuh=false;
+  // booking terbaru diambil dulu supaya daftar cepat muncul
+  get(query(ref(db[m],"booking"),limitToLast(40))).then(v=>{if(!penuh){d.booking=v.val()||{};segar()}}).catch(()=>{});
+  NODES.forEach(n=>get(ref(db[m],n)).then(v=>{if(n==="booking")penuh=true;d[n]=v.val()||{}}).catch(()=>{s.gagal=true}).finally(()=>{
+    if(++s.n===NODES.length){s.selesai=true;if(!s.gagal)try{localStorage.setItem("kontak-list-"+m,JSON.stringify(olah(d,"")))}catch{}}
+    segar()}));
+}
+function buka(m){
+  const pindah=m!==aktif;aktif=m;
+  if(!status[m]||status[m].gagal)muatData(m);
+  gambar();if(pindah)$("list").scrollTop=0;
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>buka(b.dataset.m));
+buka("1");
+</script><div id="pwa-install-modal">
+  <div class="pwa-modal-card">
+    <div class="pwa-modal-icon"><img alt="" src="ikon-192.png"/></div>
+    <h3 class="pwa-modal-title">Pasang Aplikasi Kontak Tim?</h3>
+    <p class="pwa-modal-text">
+      Supaya lebih praktis, kamu bisa pasang <b>Kontak Tim Sandaga</b>
+      di layar utama HP seperti aplikasi biasa. Sekali pasang, lain kali
+      buka kontak tim tinggal tap icon-nya — tidak perlu buka Chrome & ketik alamat
+      web lagi.
+    </p>
+    <div class="pwa-modal-actions">
+      <button class="pwa-modal-btn pwa-modal-btn-no" id="pwa-modal-btn-no" type="button">Tidak, Nanti</button>
+      <button class="pwa-modal-btn pwa-modal-btn-yes" id="pwa-modal-btn-yes" type="button">📲 Install</button>
+    </div>
+  </div>
+</div>
+
+<!-- Markup pop-up KHUSUS IPHONE (Safari tidak punya tombol install otomatis,
+     jadi customer perlu dituntun lewat menu Share secara manual) -->
+<div id="pwa-ios-modal">
+  <div class="pwa-modal-card">
+    <div class="pwa-modal-icon"><img alt="" src="ikon-192.png"/></div>
+    <h3 class="pwa-modal-title">Pasang Aplikasi Kontak Tim?</h3>
+    <p class="pwa-modal-text">
+      Di iPhone, cara pasangnya sedikit beda — ikuti 3 langkah gampang ini
+      di Safari:
+    </p>
+    <ol class="pwa-modal-steps">
+      <li><span class="pwa-step-num">1</span><span>Tap ikon <b>Share</b> <span class="pwa-step-icon">⬆️</span> di bagian bawah (atau atas) layar Safari</span></li>
+      <li><span class="pwa-step-num">2</span><span>Scroll ke bawah, pilih <b>“Add to Home Screen” / “Tambah ke Layar Utama”</b> <span class="pwa-step-icon">➕</span></span></li>
+      <li><span class="pwa-step-num">3</span><span>Tap <b>“Add” / “Tambah”</b> di pojok kanan atas — selesai!</span></li>
+    </ol>
+    <div class="pwa-modal-actions">
+      <button class="pwa-modal-btn pwa-modal-btn-yes" id="pwa-ios-modal-close" style="width:100%" type="button">Mengerti</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var deferredInstallPrompt = null;
+  var HEAD_SELECTOR = 'header .wrap';
+  var DISMISS_KEY = 'kontakInstallDismissed';
+  var IOS_DISMISS_KEY = 'kontakIosDismissed';
+  var modal = document.getElementById('pwa-install-modal');
+  var btnNo = document.getElementById('pwa-modal-btn-no');
+  var btnYes = document.getElementById('pwa-modal-btn-yes');
+  var iosModal = document.getElementById('pwa-ios-modal');
+  var iosBtnClose = document.getElementById('pwa-ios-modal-close');
+
+  // Deteksi iPhone/iPad (Safari tidak punya event beforeinstallprompt,
+  // jadi harus dituntun manual lewat menu Share).
+  function isIos() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent) && !window.MSStream;
+  }
+
+  function isStandaloneMode() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+
+  // Pasang tombol kecil ke setiap kartu header (booking/sparing/member/
+  // jadwal/harga) kalau belum ada — sebagai jalan pintas cadangan.
+  function ensureInstallButtons() {
+    document.querySelectorAll(HEAD_SELECTOR).forEach(function (head) {
+      if (head.querySelector('.pwa-install-inline-btn')) return;
+      if (!head.style.position) head.style.position = 'relative';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pwa-install-inline-btn';
+      btn.setAttribute('aria-label', 'Install Aplikasi');
+      btn.title = 'Install Aplikasi';
+      btn.textContent = '📲';
+      head.appendChild(btn);
+    });
+  }
+
+  ensureInstallButtons();
+  window.addEventListener('load', ensureInstallButtons);
+  setTimeout(ensureInstallButtons, 1200);
+  setTimeout(ensureInstallButtons, 3000);
+
+  function showInlineButtons() {
+    ensureInstallButtons();
+    document.querySelectorAll('.pwa-install-inline-btn').forEach(function (b) {
+      b.style.display = 'flex';
+    });
+  }
+
+  function hideInlineButtons() {
+    document.querySelectorAll('.pwa-install-inline-btn').forEach(function (b) {
+      b.style.display = 'none';
+    });
+  }
+
+  function wasDismissedBefore(key) {
+    try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+
+  function rememberDismissed(key) {
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+  }
+
+  function showModal() { modal.classList.add('show'); }
+  function hideModal() { modal.classList.remove('show'); }
+  function showIosModal() { iosModal.classList.add('show'); }
+  function hideIosModal() { iosModal.classList.remove('show'); }
+
+  function runInstallPrompt() {
+    if (!deferredInstallPrompt) return;
+    var promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    hideInlineButtons();
+    promptEvent.prompt();
+    promptEvent.userChoice.finally(function () {});
+  }
+
+  // ===== ALUR ANDROID/CHROME (pakai beforeinstallprompt) =====
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    showInlineButtons();
+    if (!wasDismissedBefore(DISMISS_KEY)) {
+      setTimeout(showModal, 900);
+    }
+  });
+
+  btnNo.addEventListener('click', function () {
+    hideModal();
+    rememberDismissed(DISMISS_KEY);
+  });
+
+  btnYes.addEventListener('click', function () {
+    hideModal();
+    rememberDismissed(DISMISS_KEY);
+    runInstallPrompt();
+  });
+
+  window.addEventListener('appinstalled', function () {
+    hideModal();
+    hideInlineButtons();
+    rememberDismissed(DISMISS_KEY);
+    deferredInstallPrompt = null;
+  });
+
+  // ===== ALUR IPHONE/SAFARI (tuntunan manual, tidak ada prompt otomatis) =====
+  iosBtnClose.addEventListener('click', function () {
+    hideIosModal();
+    rememberDismissed(IOS_DISMISS_KEY);
+  });
+
+  if (isIos() && !isStandaloneMode()) {
+    showInlineButtons(); // tombol kecil di header tetap tampil sebagai jalan pintas
+    if (!wasDismissedBefore(IOS_DISMISS_KEY)) {
+      setTimeout(showIosModal, 900);
+    }
+  }
+
+  // Klik tombol kecil cadangan di header: kalau Android → jalankan prompt asli,
+  // kalau iPhone → buka lagi tuntunan manual.
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest('.pwa-install-inline-btn');
+    if (!btn) return;
+    if (isIos()) {
+      showIosModal();
+    } else {
+      runInstallPrompt();
+    }
+  });
+
+  // Kalau dibuka dalam mode standalone (sudah ter-install), jangan
+  // tampilkan pop-up maupun tombol sama sekali.
+  if (isStandaloneMode()) {
+    hideModal();
+    hideIosModal();
+    hideInlineButtons();
+    deferredInstallPrompt = null;
+  }
+})();
+</script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+</body></html>
