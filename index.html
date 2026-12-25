@@ -74,7 +74,7 @@ nav{width:420px}
 <main>
 <div class="atas"><div id="info"></div></div><div id="list" style="display:grid;gap:8px"></div>
 </main>
-<nav><button data-m="1">Minisoccer 1</button><button data-m="2">Minisoccer 2</button></nav>
+<nav><button data-m="1">Minisoccer 1</button><button data-m="2">Minisoccer 2</button><button data-m="3">Manajer</button></nav>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
 import{getDatabase,ref,get,query,limitToLast}from"https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
@@ -106,24 +106,27 @@ function olah(d,bln){
 function el(t,teks,props){const e=document.createElement(t);if(teks!=null)e.textContent=teks;return Object.assign(e,props)}
 async function salin(t,btn){const a=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin"}catch{btn.textContent="Gagal salin"}setTimeout(()=>btn.textContent=a,1200)}
 const NODES=["teamProfiles","booking","member","memberTanpaJadwal","sparring"],status={};
+const label=m=>m==="3"?"Manajer":"Minisoccer "+m;
+const daftarNode=m=>m==="3"?["kontakManajer"]:NODES;
+const hitung=(m,d)=>m==="3"?Object.values(d.kontakManajer||{}).filter(Boolean).map(x=>({nama:String(x.nama||""),wa:String(x.wa||"")})).sort((a,b)=>a.nama.localeCompare(b.nama,"id")):olah(d,"");
 const baca=m=>{try{return JSON.parse(localStorage.getItem("kontak-list-"+m))||[]}catch{return[]}};
 const pesan=t=>el("span",t,{className:"pesan"});
 function gambar(){
   const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
-  let data=cache[m]?olah(cache[m],""):[];
+  let data=cache[m]?hitung(m,cache[m]):[];
   if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama),t]));data.forEach(t=>{const k=kunci(t.nama);g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
   tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)}));
-  $("sub").textContent="Sandaga Minisoccer "+m;
+  $("sub").textContent=m==="3"?"Kontak dari Manajer":"Sandaga Minisoccer "+m;
   document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.m===m?"on":"");
   $("stat").className=muat?"muat":s.gagal?"gagal":"ok";$("stat").ariaLabel=muat?"Memuat data":s.gagal?"Gagal memuat":"Data termuat";
   const info=[];
   if(data.length)[[data.length,"Total tim"],[data.filter(t=>t.wa).length,"Punya nomor WA"]].forEach(([n,l])=>{const c=el("div",null,{className:"stat"});c.append(el("b",n),l);info.push(c)});
-  if(muat&&data.length){const p=pesan("Memuat data terbaru… "+s.n+" dari "+NODES.length);p.prepend(el("i",null,{className:"putar"}));info.push(p)}
-  if(s.gagal)info.push(pesan("Sebagian data gagal dimuat. Cek internet, lalu ketuk Minisoccer "+m+" lagi."));
+  if(muat&&data.length){const p=pesan("Memuat data terbaru… "+s.n+" dari "+daftarNode(m).length);p.prepend(el("i",null,{className:"putar"}));info.push(p)}
+  if(s.gagal)info.push(pesan("Sebagian data gagal dimuat. Cek internet, lalu ketuk "+label(m)+" lagi."));
   if(!muat&&!s.gagal&&!data.length)info.push(pesan("Belum ada data tim."));
   $("info").replaceChildren(...info);
   const posisi=$("list").scrollTop;$("list").replaceChildren();
-  if(muat&&!data.length){const w=el("div",null,{className:"tunggu"});w.append(el("i",null,{className:"putar besar"}),el("b","Memuat data tim"),el("small","Minisoccer "+m));$("list").append(w)}
+  if(muat&&!data.length){const w=el("div",null,{className:"tunggu"});w.append(el("i",null,{className:"putar besar"}),el("b","Memuat data tim"),el("small",label(m)));$("list").append(w)}
   data.forEach(t=>{
     const c=el("div",null,{className:"box"}),r=el("div",null,{className:"card"}),i=el("div");
     i.append(el("b",t.nama),el("small",t.wa||"Belum ada nomor"));r.append(i);
@@ -132,18 +135,18 @@ function gambar(){
   $("list").scrollTop=posisi;
 }
 function muatData(m){
-  const s=status[m]={n:0},d=cache[m]||(cache[m]=Object.fromEntries(NODES.map(n=>[n,{}])));
+  const nodes=daftarNode(m),src=db[m==="3"?"1":m],s=status[m]={n:0},d=cache[m]||(cache[m]=Object.fromEntries(nodes.map(n=>[n,{}])));
   const segar=()=>{if(aktif===m)gambar()};
   let penuh=false;
   // booking terbaru diambil dulu supaya daftar cepat muncul
-  get(query(ref(db[m],"booking"),limitToLast(40))).then(v=>{if(!penuh){d.booking=v.val()||{};segar()}}).catch(()=>{});
-  NODES.forEach(n=>get(ref(db[m],n)).then(v=>{if(n==="booking")penuh=true;d[n]=v.val()||{}}).catch(()=>{s.gagal=true}).finally(()=>{
-    if(++s.n===NODES.length){s.selesai=true;if(!s.gagal)try{localStorage.setItem("kontak-list-"+m,JSON.stringify(olah(d,"")))}catch{}}
+  if(m!=="3")get(query(ref(db[m],"booking"),limitToLast(40))).then(v=>{if(!penuh){d.booking=v.val()||{};segar()}}).catch(()=>{});
+  nodes.forEach(n=>get(ref(src,n)).then(v=>{if(n==="booking")penuh=true;d[n]=v.val()||{}}).catch(()=>{s.gagal=true}).finally(()=>{
+    if(++s.n===nodes.length){s.selesai=true;if(!s.gagal)try{localStorage.setItem("kontak-list-"+m,JSON.stringify(hitung(m,d)))}catch{}}
     segar()}));
 }
 function buka(m){
   const pindah=m!==aktif;aktif=m;
-  if(!status[m]||status[m].gagal)muatData(m);
+  if(!status[m]||status[m].gagal||(m==="3"&&status[m].selesai))muatData(m);
   gambar();if(pindah)$("list").scrollTop=0;
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>buka(b.dataset.m));
