@@ -132,6 +132,7 @@ function el(t,teks,props){const e=document.createElement(t);if(teks!=null)e.text
 function salinCadangan(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}
 async function salin(t,btn){const a=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin";btn.classList.add("ok")}catch{if(salinCadangan(t)){btn.textContent="Tersalin";btn.classList.add("ok")}else prompt("Salin nomor ini:",t)}setTimeout(()=>{btn.textContent=a;btn.classList.remove("ok")},1200)}
 const NODES=["teamProfiles","booking","member","memberTanpaJadwal","sparring"],status={};
+const tanpaNama=t=>/^(tanpa nama)?$/i.test(String(t.nama||"").trim());
 const label=m=>m==="3"?"Manajer":"Minisoccer "+m;
 const daftarNode=m=>m==="3"?["kontakManajer"]:NODES;
 const hitung=(m,d)=>m==="3"?Object.values(d.kontakManajer||{}).filter(Boolean).map(x=>({nama:String(x.nama||""),wa:String(x.wa||"")})).sort((a,b)=>a.nama.localeCompare(b.nama,"id")):olah(d,"");
@@ -141,7 +142,7 @@ function gambar(){
   const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
   let data=cache[m]?hitung(m,cache[m]):[];
   if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama)||t.wa,t]));data.forEach(t=>{const k=kunci(t.nama)||t.wa;g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
-  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)})).sort((a,b)=>!a.wa-!b.wa);
+  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)})).sort((a,b)=>tanpaNama(a)-tanpaNama(b)||!a.wa-!b.wa);
   document.body.dataset.m=m;
   document.querySelector('meta[name="theme-color"]').content={1:"#00806d",2:"#0a62ff",3:"#ff9800"}[m];
   $("sumber").replaceChildren(...(m==="3"?["✍️ Nomor yang ",el("b","ditambahkan manual oleh Manajer")]:["📍 Data dari ",el("b","booking, member & sparring Minisoccer "+m)]));
