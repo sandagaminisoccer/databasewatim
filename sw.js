@@ -1,6 +1,7 @@
 /* Service Worker — Kontak Tim Sandaga. Naikkan VERSION setiap upload index.html baru. */
-const VERSION='v18', CACHE='kontak-'+VERSION;
-const FILES=['./','index.html','manifest.json','ikon.png','ikon-192.png','logo.png'];
+const VERSION='v23', CACHE='kontak-'+VERSION;
+const FILES=['./','index.html','manifest.json','ikon.png','ikon-192.png','logo.png',
+  'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js','https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kontak-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

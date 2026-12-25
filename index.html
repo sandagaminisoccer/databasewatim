@@ -137,12 +137,34 @@ const label=m=>m==="3"?"Manajer":"Minisoccer "+m;
 const daftarNode=m=>m==="3"?["kontakManajer"]:NODES;
 const hitung=(m,d)=>m==="3"?Object.values(d.kontakManajer||{}).filter(Boolean).map(x=>({nama:String(x.nama||""),wa:String(x.wa||"")})).sort((a,b)=>a.nama.localeCompare(b.nama,"id")):olah(d,"");
 const baca=m=>{try{return JSON.parse(localStorage.getItem("kontak-list-"+m))||[]}catch{return[]}};
+const kunciTim=t=>/^(tanpa nama)?$/i.test(String(t.nama||"").trim())?t.wa:kunci(t.nama)||t.wa;
+const gabung=(m,data)=>{const g=new Map(baca(m).map(t=>[kunciTim(t),t]));data.forEach(t=>{const k=kunciTim(t);g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});return[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))};
+const simpanList=(m,l)=>{try{localStorage.setItem("kontak-list-"+m,JSON.stringify(l))}catch{}};
 const pesan=t=>el("span",t,{className:"pesan"});
+const nomor=w=>intl(rapi(String(w||"").trim()));
+function namaDariNomor(){
+  const peta=new Map;
+  const catat=(n,w)=>{const k=nomor(w);n=bersih(n);if(k&&n&&!tanpaNama({nama:n})&&!["off","lainnya/umum","__manual__"].includes(kunci(n))&&!peta.has(k))peta.set(k,n)};
+  ["1","2"].forEach(m=>{
+    const d=cache[m];
+    if(d){
+      Object.values(d.booking||{}).filter(Boolean).sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl))).forEach(b=>catat(b.nama,waDari(b)));
+      [...semuaObj(d.member),...semuaObj(d.memberTanpaJadwal)].forEach(x=>catat(x.nama,waDari(x)));
+      Object.values(d.sparring||{}).filter(Boolean).forEach(x=>{catat(x.timA,waDari(x));catat(x.timB,x.waB||x.waTimB||x.noHpB)});
+      Object.values(d.teamProfiles||{}).forEach(p=>p&&catat(p.nama||p.normalizedNama,waDari(p)));
+    }
+    baca(m).forEach(t=>catat(t.nama,t.wa));
+  });
+  return peta;
+}
 function gambar(){
   const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
   let data=cache[m]?hitung(m,cache[m]):[];
-  if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama)||t.wa,t]));data.forEach(t=>{const k=kunci(t.nama)||t.wa;g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
-  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)})).sort((a,b)=>tanpaNama(a)-tanpaNama(b)||!a.wa-!b.wa);
+  if(muat||s.gagal)data=gabung(m,data);
+  const urut=new Map;
+  if(m==="3"){Object.values(cache[m]?.kontakManajer||{}).concat(baca(m)).filter(x=>x&&tanpaNama(x)&&x.wa).forEach(x=>{const k=nomor(x.wa);if(!urut.has(k))urut.set(k,urut.size+1)})}
+  if(m==="3"){const peta=namaDariNomor();data=data.map(t=>tanpaNama(t)?{nama:peta.get(nomor(t.wa))||"",wa:t.wa}:t)}
+  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)})).sort((a,b)=>tanpaNama(a)-tanpaNama(b)||!a.wa-!b.wa||(urut.get(nomor(a.wa))||0)-(urut.get(nomor(b.wa))||0));
   document.body.dataset.m=m;
   document.querySelector('meta[name="theme-color"]').content={1:"#00806d",2:"#0a62ff",3:"#ff9800"}[m];
   $("sumber").replaceChildren(...(m==="3"?["✍️ Nomor yang ",el("b","ditambahkan manual oleh Manajer")]:["📍 Data dari ",el("b","booking, member & sparring Minisoccer "+m)]));
@@ -151,7 +173,7 @@ function gambar(){
   $("stat").className=muat?"muat":s.gagal?"gagal":"ok";$("stat").ariaLabel=muat?"Memuat data":s.gagal?"Gagal memuat":"Data termuat";
   const info=[];
   if(data.length)[[data.length,"Total tim"],[data.filter(t=>t.wa).length,"Punya nomor WA"]].forEach(([n,l])=>{const c=el("div",null,{className:"stat"});c.append(el("b",n),l);info.push(c)});
-  if(muat&&data.length){const p=pesan("Memuat data terbaru… "+s.n+" dari "+daftarNode(m).length);p.prepend(el("i",null,{className:"putar"}));info.push(p)}
+  if(muat&&data.length){const p=pesan("Data tersimpan ditampilkan. Memperbarui… "+s.n+" dari "+daftarNode(m).length);p.prepend(el("i",null,{className:"putar"}));info.push(p)}
   if(s.gagal)info.push(pesan("Sebagian data gagal dimuat. Cek internet, lalu ketuk "+label(m)+" lagi."));
   if(!muat&&!s.gagal&&!data.length)info.push(pesan("Belum ada data tim."));
   $("info").replaceChildren(...info);
@@ -159,24 +181,27 @@ function gambar(){
   if(muat&&!data.length){const w=el("div",null,{className:"tunggu"});w.append(el("i",null,{className:"putar besar"}),el("b","Memuat data tim"),el("small",label(m)));$("list").append(w)}
   data.forEach(t=>{
     const c=el("div",null,{className:"box"}),r=el("div",null,{className:"card"}),i=el("div");
-    i.append(el("b",t.nama||"Tanpa nama"),el("small",t.wa||"Belum ada nomor"));r.append(i);
+    const anonim=tanpaNama(t);i.append(el("b",anonim?"Calon pelanggan"+(urut.has(nomor(t.wa))?" "+urut.get(nomor(t.wa)):""):t.nama),el("small",t.wa||"Belum ada nomor"));r.append(i);
     if(t.wa){const b=el("button","Salin");b.onclick=()=>salin(t.wa,b);r.append(b)}
     c.append(r);$("list").append(c)});
   $("list").scrollTop=posisi;
 }
 function muatData(m){
   const nodes=daftarNode(m),src=db[m==="3"?"1":m],s=status[m]={n:0},d=cache[m]||(cache[m]=Object.fromEntries(nodes.map(n=>[n,{}])));
-  const segar=()=>{if(aktif===m)gambar()};
+  const segar=()=>{if(aktif===m||aktif==="3")gambar()};
   let penuh=false;
   // booking terbaru diambil dulu supaya daftar cepat muncul
   if(m!=="3")get(query(ref(db[m],"booking"),limitToLast(40))).then(v=>{if(!penuh){d.booking=v.val()||{};segar()}}).catch(()=>{});
   nodes.forEach(n=>get(ref(src,n)).then(v=>{if(n==="booking")penuh=true;d[n]=v.val()||{}}).catch(()=>{s.gagal=true}).finally(()=>{
-    if(++s.n===nodes.length){s.selesai=true;if(!s.gagal)try{localStorage.setItem("kontak-list-"+m,JSON.stringify(hitung(m,d)))}catch{}}
+    if(++s.n===nodes.length)s.selesai=true;
+    // simpan tiap ada data masuk, jadi tidak hilang walau aplikasi ditutup sebelum selesai
+    const baru=hitung(m,d);simpanList(m,s.selesai&&!s.gagal?baru:gabung(m,baru));
     segar()}));
 }
 function buka(m){
   const pindah=m!==aktif;aktif=m;
   if(!status[m]||status[m].gagal||(m==="3"&&status[m].selesai))muatData(m);
+  if(m==="3")["1","2"].forEach(x=>{if(!status[x]||status[x].gagal)muatData(x)});
   gambar();if(pindah)$("list").scrollTop=0;
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>buka(b.dataset.m));
