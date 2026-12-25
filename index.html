@@ -73,6 +73,27 @@ body{--w1:#2a8a8c;--w2:#14565a;--muda:#e3f2f0}body[data-m="2"]{--w1:#3b72d9;--w2
 #sumber{flex:none;background:var(--muda);color:var(--w2);border-radius:13px;padding:9px 13px;font-size:12px;font-weight:700;line-height:1.45}#sumber b{font-weight:900}
 header{background:linear-gradient(135deg,var(--w1),var(--w2))}nav button.on{background:linear-gradient(135deg,var(--w1),var(--w2))}
 #info .stat,#info .stat+.stat{border-left-color:var(--w1)}#list .box{border-left:4px solid var(--w1)}
+#list .card button{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;font-size:13px;font-weight:900;color:#fff;border:0;background:linear-gradient(135deg,var(--w1),var(--w2));box-shadow:0 4px 0 var(--w2),0 7px 14px #0f292a30;transition:transform .1s,box-shadow .1s}
+#list .card button::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat;--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H3V3h12v2'/%3E%3C/svg%3E")}
+#list .card button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--w2)}
+#list .card button.ok{background:#16a34a;box-shadow:0 4px 0 #0f7a37}#list .card button.ok::before{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")}
+/* tema per tab, mengikuti mockup */
+body{--w1:#00806d;--w2:#004d42;--muda:#d5efea;--dasar:#eaf3e6;--teks:#062c3a;--kartu:#fbfdf9;--kilau:0,128,109}
+body[data-m="2"]{--w1:#0a62ff;--w2:#0839ad;--muda:#d9e4ff;--dasar:#e3ecff;--teks:#08205c;--kartu:#f9fbff;--kilau:10,98,255}
+body[data-m="3"]{--w1:#ff9800;--w2:#c65f00;--muda:#ffe8c2;--dasar:#fff1d6;--teks:#3d2200;--kartu:#fffcf5;--kilau:255,152,0}
+body{color:var(--teks);background:linear-gradient(135deg,transparent 68%,rgba(var(--kilau),.10) 68% 76%,transparent 76% 80%,rgba(var(--kilau),.18) 80% 90%,rgba(var(--kilau),.30) 90%),linear-gradient(180deg,#fff,var(--dasar) 45%)}
+header{box-shadow:0 8px 20px rgba(var(--kilau),.35)}header p{opacity:.9}
+#info .stat,#list .box{background:var(--kartu);box-shadow:0 5px 14px rgba(var(--kilau),.16)}
+#info .stat{border-left-width:6px}#info b,.card b{color:var(--teks)}#info .stat,.card small{color:var(--w2)}
+#list .box{border:1px solid rgba(var(--kilau),.18);border-left:6px solid var(--w1)}.card b{font-size:15px}.card small{font-size:13px}
+#sumber{text-align:center;color:var(--teks);font-weight:800}
+nav{background:var(--kartu);box-shadow:0 8px 24px rgba(var(--kilau),.28)}nav button{color:var(--w2);white-space:nowrap;padding:0 6px}
+/* tombol salin: rata, bentuk pil, tanpa tepi timbul */
+#list .card button{justify-content:center;flex:none;min-width:92px;height:38px;padding:0 16px;border-radius:999px;box-shadow:0 3px 8px rgba(var(--kilau),.28);background:var(--w1);font-weight:800}
+#list .card button::before{width:14px;height:14px}
+body[data-m="1"] #list .card button{background:#00715f}
+#list .card button.ok,body[data-m="1"] #list .card button.ok{background:#16a34a;box-shadow:none}
+#list .card button:active{transform:scale(.95);box-shadow:none}
 </style></head><body data-m="1">
 <header><div class="wrap"><img src="logo.png" alt="Logo Sandaga"><div class="judul"><h1>Kontak tim Sandaga</h1><p id="sub">Sandaga minisoccer</p></div><span id="stat" role="status" aria-label="Memuat data"></span></div></header>
 <main>
@@ -108,7 +129,8 @@ function olah(d,bln){
   return[...tim].map(([k,nama])=>({nama,wa:wa.get(k)||""})).sort((a,b)=>a.nama.localeCompare(b.nama,"id"));
 }
 function el(t,teks,props){const e=document.createElement(t);if(teks!=null)e.textContent=teks;return Object.assign(e,props)}
-async function salin(t,btn){const a=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin"}catch{btn.textContent="Gagal salin"}setTimeout(()=>btn.textContent=a,1200)}
+function salinCadangan(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}
+async function salin(t,btn){const a=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin";btn.classList.add("ok")}catch{if(salinCadangan(t)){btn.textContent="Tersalin";btn.classList.add("ok")}else prompt("Salin nomor ini:",t)}setTimeout(()=>{btn.textContent=a;btn.classList.remove("ok")},1200)}
 const NODES=["teamProfiles","booking","member","memberTanpaJadwal","sparring"],status={};
 const label=m=>m==="3"?"Manajer":"Minisoccer "+m;
 const daftarNode=m=>m==="3"?["kontakManajer"]:NODES;
@@ -119,8 +141,9 @@ function gambar(){
   const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
   let data=cache[m]?hitung(m,cache[m]):[];
   if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama)||t.wa,t]));data.forEach(t=>{const k=kunci(t.nama)||t.wa;g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
-  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)}));
+  tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)})).sort((a,b)=>!a.wa-!b.wa);
   document.body.dataset.m=m;
+  document.querySelector('meta[name="theme-color"]').content={1:"#00806d",2:"#0a62ff",3:"#ff9800"}[m];
   $("sumber").replaceChildren(...(m==="3"?["✍️ Nomor yang ",el("b","ditambahkan manual oleh Manajer")]:["📍 Data dari ",el("b","booking, member & sparring Minisoccer "+m)]));
   $("sub").textContent=m==="3"?"Kontak dari Manajer":"Sandaga Minisoccer "+m;
   document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.m===m?"on":"");
