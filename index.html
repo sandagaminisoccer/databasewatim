@@ -69,10 +69,14 @@ nav{width:420px}
 .atas nav{width:380px;margin:0;box-shadow:0 6px 18px #0f292a14}
 }
 #list{scrollbar-width:none}#list::-webkit-scrollbar{display:none}
-</style></head><body>
+body{--w1:#2a8a8c;--w2:#14565a;--muda:#e3f2f0}body[data-m="2"]{--w1:#3b72d9;--w2:#1e438f;--muda:#e6eefc}body[data-m="3"]{--w1:#d9820f;--w2:#9a4f07;--muda:#fdefd9}
+#sumber{flex:none;background:var(--muda);color:var(--w2);border-radius:13px;padding:9px 13px;font-size:12px;font-weight:700;line-height:1.45}#sumber b{font-weight:900}
+header{background:linear-gradient(135deg,var(--w1),var(--w2))}nav button.on{background:linear-gradient(135deg,var(--w1),var(--w2))}
+#info .stat,#info .stat+.stat{border-left-color:var(--w1)}#list .box{border-left:4px solid var(--w1)}
+</style></head><body data-m="1">
 <header><div class="wrap"><img src="logo.png" alt="Logo Sandaga"><div class="judul"><h1>Kontak tim Sandaga</h1><p id="sub">Sandaga minisoccer</p></div><span id="stat" role="status" aria-label="Memuat data"></span></div></header>
 <main>
-<div class="atas"><div id="info"></div></div><div id="list" style="display:grid;gap:8px"></div>
+<div class="atas"><div id="info"></div></div><div id="sumber"></div><div id="list" style="display:grid;gap:8px"></div>
 </main>
 <nav><button data-m="1">Minisoccer 1</button><button data-m="2">Minisoccer 2</button><button data-m="3">Manajer</button></nav>
 <script type="module">
@@ -116,6 +120,8 @@ function gambar(){
   let data=cache[m]?hitung(m,cache[m]):[];
   if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama)||t.wa,t]));data.forEach(t=>{const k=kunci(t.nama)||t.wa;g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
   tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)}));
+  document.body.dataset.m=m;
+  $("sumber").replaceChildren(...(m==="3"?["✍️ Nomor yang ",el("b","ditambahkan manual oleh Manajer")]:["📍 Data dari ",el("b","booking, member & sparring Minisoccer "+m)]));
   $("sub").textContent=m==="3"?"Kontak dari Manajer":"Sandaga Minisoccer "+m;
   document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.m===m?"on":"");
   $("stat").className=muat?"muat":s.gagal?"gagal":"ok";$("stat").ariaLabel=muat?"Memuat data":s.gagal?"Gagal memuat":"Data termuat";
