@@ -12,7 +12,7 @@ header .wrap{display:flex;gap:14px;align-items:center}header img{width:52px}h1{f
 input,select,button{font:inherit;font-size:13px;border-radius:13px;border:1px solid #e3ece9;height:42px;padding:0 12px;background:#fff;color:#0f292a;min-width:0}
 button{font-weight:800;color:#187175;cursor:pointer}.pri{background:linear-gradient(135deg,#2a8a8c,#14565a);color:#fff;border:0}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.card{display:flex;align-items:center;gap:10px}.card div{flex:1;min-width:0}.card b{display:block;font-size:14px;font-weight:900;overflow-wrap:anywhere}.card small{color:#64898b;font-weight:700}
+.card{display:flex;align-items:center;gap:10px}.card div{flex:1;min-width:0}.card b{display:block;font-size:14px;font-weight:900;overflow-wrap:anywhere;text-transform:uppercase}.card small{color:#64898b;font-weight:700}
 .card button{height:36px;font-size:11px}#info{font-size:12px;font-weight:800;color:#64898b;text-align:center}
 nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:496px;margin:auto;display:flex;gap:8px;padding:8px;background:#fffaf0;border-radius:24px;box-shadow:0 10px 30px #0f292a30}
 nav button{flex:1;border:0;background:none;height:48px;color:#64898b}nav button.on{background:linear-gradient(135deg,#2a8a8c,#14565a);color:#fff}
@@ -114,7 +114,7 @@ const pesan=t=>el("span",t,{className:"pesan"});
 function gambar(){
   const m=aktif,s=status[m]||{n:0},muat=!s.selesai;
   let data=cache[m]?hitung(m,cache[m]):[];
-  if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama),t]));data.forEach(t=>{const k=kunci(t.nama);g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
+  if(muat||s.gagal){const g=new Map(baca(m).map(t=>[kunci(t.nama)||t.wa,t]));data.forEach(t=>{const k=kunci(t.nama)||t.wa;g.set(k,{nama:t.nama,wa:t.wa||g.get(k)?.wa||""})});data=[...g.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id"))}
   tampil=data=data.map(t=>({nama:t.nama,wa:rapi(t.wa)}));
   $("sub").textContent=m==="3"?"Kontak dari Manajer":"Sandaga Minisoccer "+m;
   document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.m===m?"on":"");
@@ -129,7 +129,7 @@ function gambar(){
   if(muat&&!data.length){const w=el("div",null,{className:"tunggu"});w.append(el("i",null,{className:"putar besar"}),el("b","Memuat data tim"),el("small",label(m)));$("list").append(w)}
   data.forEach(t=>{
     const c=el("div",null,{className:"box"}),r=el("div",null,{className:"card"}),i=el("div");
-    i.append(el("b",t.nama),el("small",t.wa||"Belum ada nomor"));r.append(i);
+    i.append(el("b",t.nama||"Tanpa nama"),el("small",t.wa||"Belum ada nomor"));r.append(i);
     if(t.wa){const b=el("button","Salin");b.onclick=()=>salin(t.wa,b);r.append(b)}
     c.append(r);$("list").append(c)});
   $("list").scrollTop=posisi;
